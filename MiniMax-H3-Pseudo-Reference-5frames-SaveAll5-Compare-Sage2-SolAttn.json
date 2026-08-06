@@ -1,0 +1,986 @@
+{
+    "id":  "a24bf2fd-c29c-4cfc-9b57-bfbdc51e4ede",
+    "revision":  0,
+    "last_node_id":  160,
+    "last_link_id":  18,
+    "nodes":  [
+                  {
+                      "id":  127,
+                      "type":  "UNETLoader",
+                      "pos":  [
+                                  "-1900",
+                                  "-420"
+                              ],
+                      "size":  [
+                                   640,
+                                   90
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  0,
+                      "mode":  0,
+                      "inputs":  [
+
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "MODEL",
+                                          "type":  "MODEL",
+                                          "links":  [
+                                                        1
+                                                    ]
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "UNETLoader",
+                                         "models":  [
+                                                        {
+                                                            "name":  "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+                                                            "url":  "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+                                                            "directory":  "diffusion_models"
+                                                        }
+                                                    ]
+                                     },
+                      "widgets_values":  [
+                                             "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+                                             "default"
+                                         ],
+                      "title":  "REF2VA pruned INT8"
+                  },
+                  {
+                      "id":  143,
+                      "type":  "MiniMaxH3MemoryEfficientSageAttentionPatch",
+                      "pos":  [
+                                  "-1220",
+                                  "-420"
+                              ],
+                      "size":  [
+                                   430,
+                                   62
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  1,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "model",
+                                         "type":  "MODEL",
+                                         "link":  1
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "model",
+                                          "type":  "MODEL",
+                                          "links":  [
+                                                        2
+                                                    ]
+                                      }
+                                  ],
+                      "title":  "H3 SageAttention2 memory efficient",
+                      "properties":  {
+                                         "cnr_id":  "comfyui-kjnodes",
+                                         "ver":  "1289b52fbb6d64a339a4047b9ea74cf7758ccf1e",
+                                         "Node name for S\u0026R":  "MiniMaxH3MemoryEfficientSageAttentionPatch"
+                                     },
+                      "widgets_values":  [
+
+                                         ]
+                  },
+                  {
+                      "id":  145,
+                      "type":  "SolAttnPatch",
+                      "pos":  [
+                                  "-720",
+                                  "-470"
+                              ],
+                      "size":  [
+                                   390,
+                                   330
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  2,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "model",
+                                         "type":  "MODEL",
+                                         "link":  2
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "MODEL",
+                                          "type":  "MODEL",
+                                          "links":  [
+                                                        3
+                                                    ]
+                                      }
+                                  ],
+                      "title":  "Sol-Attn SAFE (tau 1.0)",
+                      "properties":  {
+                                         "Node name for S\u0026R":  "SolAttnPatch"
+                                     },
+                      "widgets_values":  [
+                                             1,
+                                             0.2,
+                                             0.8,
+                                             4096,
+                                             false,
+                                             "exact_kv",
+                                             false,
+                                             "3d",
+                                             true
+                                         ]
+                  },
+                  {
+                      "id":  141,
+                      "type":  "EasyCache",
+                      "pos":  [
+                                  "-230",
+                                  "-420"
+                              ],
+                      "size":  [
+                                   360,
+                                   130
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  3,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "model",
+                                         "type":  "MODEL",
+                                         "link":  3
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "MODEL",
+                                          "type":  "MODEL",
+                                          "links":  [
+                                                        4,
+                                                        5
+                                                    ]
+                                      }
+                                  ],
+                      "title":  "EasyCache conservative 0.05",
+                      "properties":  {
+                                         "Node name for S\u0026R":  "EasyCache"
+                                     },
+                      "widgets_values":  [
+                                             0.05,
+                                             0.15,
+                                             0.8,
+                                             true
+                                         ]
+                  },
+                  {
+                      "id":  124,
+                      "type":  "BasicScheduler",
+                      "pos":  [
+                                  280,
+                                  "-260"
+                              ],
+                      "size":  [
+                                   370,
+                                   130
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  12,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "model",
+                                         "type":  "MODEL",
+                                         "link":  4
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "SIGMAS",
+                                          "type":  "SIGMAS",
+                                          "links":  [
+                                                        15
+                                                    ]
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "BasicScheduler"
+                                     },
+                      "widgets_values":  [
+                                             "simple",
+                                             20,
+                                             1
+                                         ]
+                  },
+                  {
+                      "id":  126,
+                      "type":  "BasicGuider",
+                      "pos":  [
+                                  280,
+                                  "-70"
+                              ],
+                      "size":  [
+                                   360,
+                                   60
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  11,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "model",
+                                         "type":  "MODEL",
+                                         "link":  5
+                                     },
+                                     {
+                                         "name":  "conditioning",
+                                         "type":  "CONDITIONING",
+                                         "link":  10
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "GUIDER",
+                                          "type":  "GUIDER",
+                                          "links":  [
+                                                        13
+                                                    ]
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "BasicGuider"
+                                     },
+                      "widgets_values":  [
+
+                                         ]
+                  },
+                  {
+                      "id":  128,
+                      "type":  "CLIPLoader",
+                      "pos":  [
+                                  "-1900",
+                                  0
+                              ],
+                      "size":  [
+                                   640,
+                                   120
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  4,
+                      "mode":  0,
+                      "inputs":  [
+
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "CLIP",
+                                          "type":  "CLIP",
+                                          "links":  [
+                                                        6
+                                                    ]
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "CLIPLoader",
+                                         "models":  [
+                                                        {
+                                                            "name":  "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+                                                            "url":  "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+                                                            "directory":  "text_encoders"
+                                                        }
+                                                    ]
+                                     },
+                      "widgets_values":  [
+                                             "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+                                             "minimax",
+                                             "default"
+                                         ]
+                  },
+                  {
+                      "id":  119,
+                      "type":  "VAELoader",
+                      "pos":  [
+                                  "-1900",
+                                  190
+                              ],
+                      "size":  [
+                                   640,
+                                   70
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  5,
+                      "mode":  0,
+                      "inputs":  [
+
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "VAE",
+                                          "type":  "VAE",
+                                          "links":  [
+                                                        7,
+                                                        17
+                                                    ]
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "VAELoader",
+                                         "models":  [
+                                                        {
+                                                            "name":  "minimax_h3_video_vae_fp16.safetensors",
+                                                            "url":  "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_fp16.safetensors",
+                                                            "directory":  "vae"
+                                                        }
+                                                    ]
+                                     },
+                      "widgets_values":  [
+                                             "minimax_h3_video_vae_fp16.safetensors"
+                                         ]
+                  },
+                  {
+                      "id":  120,
+                      "type":  "VAELoader",
+                      "pos":  [
+                                  "-1900",
+                                  320
+                              ],
+                      "size":  [
+                                   650,
+                                   70
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  6,
+                      "mode":  0,
+                      "inputs":  [
+
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "VAE",
+                                          "type":  "VAE",
+                                          "links":  [
+                                                        8
+                                                    ]
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "VAELoader",
+                                         "models":  [
+                                                        {
+                                                            "name":  "minimax_h3_audio_vae_fp32.safetensors",
+                                                            "url":  "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_audio_vae_fp32.safetensors",
+                                                            "directory":  "vae"
+                                                        }
+                                                    ]
+                                     },
+                      "widgets_values":  [
+                                             "minimax_h3_audio_vae_fp32.safetensors"
+                                         ]
+                  },
+                  {
+                      "id":  137,
+                      "type":  "LoadImage",
+                      "pos":  [
+                                  "-1900",
+                                  520
+                              ],
+                      "size":  [
+                                   290,
+                                   330
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  7,
+                      "mode":  0,
+                      "inputs":  [
+
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "IMAGE",
+                                          "type":  "IMAGE",
+                                          "links":  [
+                                                        9
+                                                    ]
+                                      },
+                                      {
+                                          "name":  "MASK",
+                                          "type":  "MASK",
+                                          "links":  null
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "LoadImage"
+                                     },
+                      "widgets_values":  [
+                                             "CHOOSE_YOUR_REFERENCE_IMAGE.png",
+                                             "image"
+                                         ],
+                      "title":  "Reference image (\u003cPicture 1\u003e)"
+                  },
+                  {
+                      "id":  136,
+                      "type":  "MiniMaxH3ReferenceToVideo",
+                      "pos":  [
+                                  "-1120",
+                                  0
+                              ],
+                      "size":  [
+                                   410,
+                                   530
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  10,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "clip",
+                                         "type":  "CLIP",
+                                         "link":  6
+                                     },
+                                     {
+                                         "name":  "vae",
+                                         "type":  "VAE",
+                                         "link":  7
+                                     },
+                                     {
+                                         "name":  "audio_vae",
+                                         "type":  "VAE",
+                                         "link":  8
+                                     },
+                                     {
+                                         "label":  "ref_image_0",
+                                         "name":  "ref_images.ref_image_0",
+                                         "shape":  7,
+                                         "type":  "IMAGE",
+                                         "link":  9
+                                     },
+                                     {
+                                         "label":  "ref_image_1",
+                                         "name":  "ref_images.ref_image_1",
+                                         "shape":  7,
+                                         "type":  "IMAGE",
+                                         "link":  null
+                                     },
+                                     {
+                                         "label":  "ref_image_2",
+                                         "name":  "ref_images.ref_image_2",
+                                         "shape":  7,
+                                         "type":  "IMAGE",
+                                         "link":  null
+                                     },
+                                     {
+                                         "label":  "ref_video_0",
+                                         "name":  "ref_videos.ref_video_0",
+                                         "shape":  7,
+                                         "type":  "IMAGE",
+                                         "link":  null
+                                     },
+                                     {
+                                         "label":  "ref_video_audio_0",
+                                         "name":  "ref_video_audios.ref_video_audio_0",
+                                         "shape":  7,
+                                         "type":  "AUDIO",
+                                         "link":  null
+                                     },
+                                     {
+                                         "label":  "ref_audio_0",
+                                         "name":  "ref_audios.ref_audio_0",
+                                         "shape":  7,
+                                         "type":  "AUDIO",
+                                         "link":  null
+                                     },
+                                     {
+                                         "name":  "prompt",
+                                         "type":  "STRING",
+                                         "widget":  {
+                                                        "name":  "prompt"
+                                                    },
+                                         "link":  null
+                                     },
+                                     {
+                                         "name":  "width",
+                                         "type":  "INT",
+                                         "widget":  {
+                                                        "name":  "width"
+                                                    },
+                                         "link":  null
+                                     },
+                                     {
+                                         "name":  "height",
+                                         "type":  "INT",
+                                         "widget":  {
+                                                        "name":  "height"
+                                                    },
+                                         "link":  null
+                                     },
+                                     {
+                                         "name":  "length",
+                                         "type":  "INT",
+                                         "widget":  {
+                                                        "name":  "length"
+                                                    },
+                                         "link":  null
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "positive",
+                                          "type":  "CONDITIONING",
+                                          "links":  [
+                                                        10
+                                                    ]
+                                      },
+                                      {
+                                          "name":  "LATENT",
+                                          "type":  "LATENT",
+                                          "links":  [
+                                                        11
+                                                    ]
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "MiniMaxH3ReferenceToVideo"
+                                     },
+                      "widgets_values":  [
+                                             "Use \u003cPicture 1\u003e only as the facial identity, black hairstyle, eye design and clean anime rendering reference for the same adult woman. Preserve her recognizable face and visual identity. Do not copy the original pose, framing, revealing outfit or plain background.\n\n[Still image]\nCreate a polished vertical anime character key visual of the referenced adult woman beneath the glass canopy of an old European railway station after rain. She wears a fully buttoned dark forest-green Victorian travelling coat, black gloves and an antique brooch. Three-quarter body composition, composed expression, one hand on a closed leather suitcase. Warm platform lamps reflect across wet stone while cool evening light enters through the glass roof. Crisp digital linework, refined cel shading and rich controlled lighting.\n\nCreate one fixed still composition. The camera is completely locked. No movement, no temporal progression, no cuts and no audio.\n\n[Exclusions]\nNo text, captions, logos, watermarks, revealing neckline, duplicated limbs, extra fingers, motion blur or video-frame look.",
+                                             768,
+                                             1024,
+                                             5,
+                                             "match"
+                                         ],
+                      "title":  "H3 pseudo reference image - 5-frame packet"
+                  },
+                  {
+                      "id":  129,
+                      "type":  "RandomNoise",
+                      "pos":  [
+                                  280,
+                                  "-450"
+                              ],
+                      "size":  [
+                                   360,
+                                   90
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  8,
+                      "mode":  0,
+                      "inputs":  [
+
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "NOISE",
+                                          "type":  "NOISE",
+                                          "links":  [
+                                                        12
+                                                    ]
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "RandomNoise"
+                                     },
+                      "widgets_values":  [
+                                             2026080602,
+                                             "fixed"
+                                         ]
+                  },
+                  {
+                      "id":  123,
+                      "type":  "KSamplerSelect",
+                      "pos":  [
+                                  280,
+                                  120
+                              ],
+                      "size":  [
+                                   370,
+                                   70
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  9,
+                      "mode":  0,
+                      "inputs":  [
+
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "SAMPLER",
+                                          "type":  "SAMPLER",
+                                          "links":  [
+                                                        14
+                                                    ]
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "KSamplerSelect"
+                                     },
+                      "widgets_values":  [
+                                             "res_multistep"
+                                         ]
+                  },
+                  {
+                      "id":  125,
+                      "type":  "SamplerCustomAdvanced",
+                      "pos":  [
+                                  720,
+                                  "-210"
+                              ],
+                      "size":  [
+                                   230,
+                                   140
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  13,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "noise",
+                                         "type":  "NOISE",
+                                         "link":  12
+                                     },
+                                     {
+                                         "name":  "guider",
+                                         "type":  "GUIDER",
+                                         "link":  13
+                                     },
+                                     {
+                                         "name":  "sampler",
+                                         "type":  "SAMPLER",
+                                         "link":  14
+                                     },
+                                     {
+                                         "name":  "sigmas",
+                                         "type":  "SIGMAS",
+                                         "link":  15
+                                     },
+                                     {
+                                         "name":  "latent_image",
+                                         "type":  "LATENT",
+                                         "link":  11
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "output",
+                                          "type":  "LATENT",
+                                          "links":  [
+                                                        16
+                                                    ]
+                                      },
+                                      {
+                                          "name":  "denoised_output",
+                                          "type":  "LATENT",
+                                          "links":  null
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "SamplerCustomAdvanced"
+                                     },
+                      "widgets_values":  [
+
+                                         ]
+                  },
+                  {
+                      "id":  122,
+                      "type":  "VAEDecode",
+                      "pos":  [
+                                  1040,
+                                  "-210"
+                              ],
+                      "size":  [
+                                   230,
+                                   60
+                               ],
+                      "flags":  {
+                                    "collapsed":  false
+                                },
+                      "order":  14,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "samples",
+                                         "type":  "LATENT",
+                                         "link":  16
+                                     },
+                                     {
+                                         "name":  "vae",
+                                         "type":  "VAE",
+                                         "link":  17
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "IMAGE",
+                                          "type":  "IMAGE",
+                                          "links":  [
+                                                        18
+                                                    ]
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "VAEDecode"
+                                     },
+                      "widgets_values":  [
+
+                                         ]
+                  },
+                  {
+                      "id":  151,
+                      "type":  "SaveImage",
+                      "pos":  [
+                                  1340,
+                                  -210
+                              ],
+                      "size":  [
+                                   500,
+                                   270
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  16,
+                      "mode":  0,
+                      "inputs":  [
+                                     {
+                                         "name":  "images",
+                                         "type":  "IMAGE",
+                                         "link":  18
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "name":  "images",
+                                          "type":  "IMAGE",
+                                          "links":  null
+                                      }
+                                  ],
+                      "properties":  {
+                                         "Node name for S\u0026R":  "SaveImage"
+                                     },
+                      "widgets_values":  [
+                                             "image/MiniMax_H3_Pseudo_Reference_All5_Compare"
+                                         ],
+                      "title":  "Save all 5 decoded frames (comparison mode)"
+                  },
+                  {
+                      "id":  160,
+                      "type":  "MarkdownNote",
+                      "pos":  [
+                                  "-1120",
+                                  650
+                              ],
+                      "size":  [
+                                   1120,
+                                   500
+                               ],
+                      "flags":  {
+
+                                },
+                      "order":  17,
+                      "mode":  0,
+                      "inputs":  [
+
+                                 ],
+                      "outputs":  [
+
+                                  ],
+                      "title":  "Five-frame quality comparison mode",
+                      "properties":  {
+
+                                     },
+                      "widgets_values":  "## MiniMax H3 pseudo reference image - save all 5 frames\n\nREF2VA jointly denoises the smallest supported **5-frame temporal packet** and this comparison workflow saves the complete decoded batch.\n\n- Output: five PNG files per queued generation\n- No additional sampling cost versus the one-image version\n- Compare identity retention, line stability and temporal micro-variation\n- Use the normal one-image workflow after the comparison is finished\n",
+                      "color":  "#2b2238",
+                      "bgcolor":  "#100a19"
+                  }
+              ],
+    "links":  [
+                  [
+                      1,
+                      127,
+                      0,
+                      143,
+                      0,
+                      "MODEL"
+                  ],
+                  [
+                      2,
+                      143,
+                      0,
+                      145,
+                      0,
+                      "MODEL"
+                  ],
+                  [
+                      3,
+                      145,
+                      0,
+                      141,
+                      0,
+                      "MODEL"
+                  ],
+                  [
+                      4,
+                      141,
+                      0,
+                      124,
+                      0,
+                      "MODEL"
+                  ],
+                  [
+                      5,
+                      141,
+                      0,
+                      126,
+                      0,
+                      "MODEL"
+                  ],
+                  [
+                      6,
+                      128,
+                      0,
+                      136,
+                      0,
+                      "CLIP"
+                  ],
+                  [
+                      7,
+                      119,
+                      0,
+                      136,
+                      1,
+                      "VAE"
+                  ],
+                  [
+                      8,
+                      120,
+                      0,
+                      136,
+                      2,
+                      "VAE"
+                  ],
+                  [
+                      9,
+                      137,
+                      0,
+                      136,
+                      3,
+                      "IMAGE"
+                  ],
+                  [
+                      10,
+                      136,
+                      0,
+                      126,
+                      1,
+                      "CONDITIONING"
+                  ],
+                  [
+                      11,
+                      136,
+                      1,
+                      125,
+                      4,
+                      "LATENT"
+                  ],
+                  [
+                      12,
+                      129,
+                      0,
+                      125,
+                      0,
+                      "NOISE"
+                  ],
+                  [
+                      13,
+                      126,
+                      0,
+                      125,
+                      1,
+                      "GUIDER"
+                  ],
+                  [
+                      14,
+                      123,
+                      0,
+                      125,
+                      2,
+                      "SAMPLER"
+                  ],
+                  [
+                      15,
+                      124,
+                      0,
+                      125,
+                      3,
+                      "SIGMAS"
+                  ],
+                  [
+                      16,
+                      125,
+                      0,
+                      122,
+                      0,
+                      "LATENT"
+                  ],
+                  [
+                      17,
+                      119,
+                      0,
+                      122,
+                      1,
+                      "VAE"
+                  ],
+                  [
+                      18,
+                      122,
+                      0,
+                      151,
+                      0,
+                      "IMAGE"
+                  ]
+              ],
+    "groups":  [
+
+               ],
+    "config":  {
+
+               },
+    "extra":  {
+                  "ds":  {
+                             "scale":  0.72,
+                             "offset":  [
+                                            1300,
+                                            580
+                                        ]
+                         }
+              },
+    "version":  0.4
+}

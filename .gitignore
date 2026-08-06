@@ -1,0 +1,12 @@
+# Local companion workflows that are not part of this public package
+/MiniMax-H3-Pseudo-T2I-5frames-Sage2-SolAttn.json
+/MiniMax-H3-Pseudo-Reference-5frames-Sage2-SolAttn.json
+
+# Generated media and local ComfyUI files
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.mp4
+*.webm
+/.comfyui/
